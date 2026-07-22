@@ -1,0 +1,54 @@
+name: 期货分析
+on:
+  schedule:
+    # UTC 时间，北京=UTC+8
+    # 4H: 北京 9:05/13:35/21:05 → UTC 1:05/5:35/13:05
+    - cron: '5 1,13 * * 1-5'
+    - cron: '35 5 * * 1-5'
+    # 1H: 北京 10:08/11:08/14:08/22:08 → UTC 2:08/3:08/6:08/14:08
+    - cron: '8 2,3,6,14 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: '分析周期'
+        required: true
+        default: '1h'
+        type: choice
+        options: ['4h', '1h']
+      symbol:
+        description: '品种（留空=全部）'
+        required: false
+        type: choice
+        options: ['', 'hc', 'c', 'l', 'sf']
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: futures-analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: 确定周期
+        id: p
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tf=${{ inputs.trigger }}" >> $GITHUB_OUTPUT
+            echo "sym=${{ inputs.symbol }}" >> $GITHUB_OUTPUT
+          else
+            MIN=$(date -u +%M)
+            if [ "$MIN" -le "6" ]; then echo "tf=4h"; else echo "tf=1h"; fi >> $GITHUB_OUTPUT
+            echo "sym=" >> $GITHUB_OUTPUT
+          fi
+      - name: 运行
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          ARGS="--trigger ${{ steps.p.outputs.tf }}"
+          [ -n "${{ steps.p.outputs.sym }}" ] && ARGS="$ARGS --symbol ${{ steps.p.outputs.sym }}"
+          python main.py $ARGS

@@ -1,0 +1,27 @@
+{
+  "positions": [
+    {
+      "symbol": "hc",
+      "symbol_name": "热卷",
+      "direction": "short",
+      "lots": 1,
+      "entry_price": 3328,
+      "entry_time": "2026-06-25 13:51",
+      "stop_loss": 3313.0,
+      "take_profit_1": 3300,
+      "take_profit_2": null,
+      "reason": "三周期共振死叉，下跌趋势明确。限价3328在15M均线附近入场，等反弹受压确认。止损设在3340(15M EMA60上方+ATR缓冲)，止损金额120元风险可控。第一目标3300为整数关口及前低下方延伸位。当前大阴线成交量极低需警惕假突破，用限价单等反弹确认可过滤风险。",
+      "unrealized_pnl_per_lot": 200.0,
+      "unrealized_pnl_total": 200.0,
+      "max_unrealized_pnl_per_lot": 200.0,
+      "drawdown_from_peak_per_lot": 0.0,
+      "drawdown_from_peak_pct": 0.0,
+      "distance_to_sl_points": 5.0,
+      "distance_to_sl_amount": 50.0
+    }
+  ],
+  "closed_trades": [],
+  "account_balance": 13000,
+  "daily_pnl": 0,
+  "daily_trades": 0
+}

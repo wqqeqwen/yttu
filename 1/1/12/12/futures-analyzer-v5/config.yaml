@@ -1,0 +1,43 @@
+# 期货分析系统配置
+symbols:
+  - name: "塑料"
+    code: "l"
+    exchange: "DCE"
+    multiplier: 5        # 5吨/手
+    margin_rate: 0.11    # 交易所基准约11%，请按你期货公司实际保证金调整
+    tick_size: 1         # 1元/吨
+  - name: "硅铁"
+    code: "sf"
+    exchange: "CZCE"
+    multiplier: 5        # 5吨/手
+    margin_rate: 0.12    # 交易所基准约12%，请按你期货公司实际保证金调整
+    tick_size: 2         # 2元/吨
+
+strategy:
+  ema_fast: 15
+  ema_slow: 60
+  macd_fast: 15
+  macd_slow: 60
+  macd_signal: 9
+  rsi_period: 14
+  atr_period: 14
+  timeframes: ["4h", "1h", "15m"]
+  kline_limit: 100
+
+llm:
+  api_key: "sk-ea10251a99f7484d915f0d57c7a8ac10"
+  model: "deepseek-v4-pro"
+  max_tokens: 8000
+  temperature: 0
+  max_retries: 3
+  timeout: 90
+  base_url: "https://api.deepseek.com/v1"
+
+wechat:
+  enabled: true
+  token: ""
+  topic: ""
+
+logging:
+  level: "INFO"
+  file: "logs/analyzer.log"
